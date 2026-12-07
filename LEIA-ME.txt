@@ -1,0 +1,35 @@
+FLUENTE - Inglês B1 a C2 (só para ti, no teu computador)
+=========================================================
+
+COMO ABRIR NO VS CODE
+  1. No VS Code: File > Open Folder... e escolhe a pasta Documentos\Fluente.
+  2. Abre o ficheiro server.py e carrega no botao de Play (canto superior direito),
+     ou escreve no terminal do VS Code:  py server.py
+  3. A aplicacao abre sozinha no navegador.
+  4. Para parar: Ctrl+C no terminal do VS Code.
+
+COMO ABRIR SEM O VS CODE
+  Windows:   duplo clique em "Iniciar Fluente (Windows).bat"
+  Mac/Linux: duplo clique em "Iniciar Fluente (Mac-Linux).command"
+  A aplicação abre sozinha no navegador em http://localhost:8765
+  Deixa a janela preta aberta enquanto estudas. Para fechar, fecha essa janela.
+
+PRECISAS DE
+  - Python 3 (grátis): https://www.python.org/downloads/
+    No Windows, ao instalar, marca a opção "Add Python to PATH".
+  - Google Chrome ou Microsoft Edge (para a pronúncia e o microfone).
+
+O TEU PROGRESSO
+  Fica guardado no ficheiro "progresso.json", nesta pasta.
+  Para fazer uma cópia de segurança, copia esse ficheiro
+  (ou usa Definições > Exportar cópia).
+
+MICROFONE
+  Os exercícios de fala usam o reconhecimento de voz do Chrome/Edge,
+  que precisa de internet. Na primeira vez, o navegador pede autorização
+  para usar o microfone: carrega em "Permitir".
+  Tudo o resto funciona sem internet.
+
+ATALHOS NAS LIÇÕES
+  1, 2, 3, 4  escolher a opção
+  Enter       verificar / continuar
