@@ -1,0 +1,29 @@
+name: Compilar WordRain
+on:
+  push:
+    paths:
+      - 'WordRain_Android_Projeto.zip'
+      - '.github/workflows/wordrain.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair projeto
+        run: unzip -o -q WordRain_Android_Projeto.zip -d wr
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar
+        working-directory: wr/android
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../WordRain.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WordRain-APK
+          path: WordRain.apk
