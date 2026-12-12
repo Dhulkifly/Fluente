@@ -1,0 +1,29 @@
+name: Compilar Fluente (app única)
+on:
+  push:
+    paths:
+      - 'FluenteApp_Projeto.zip'
+      - '.github/workflows/fluenteapp.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair projeto
+        run: unzip -o -q FluenteApp_Projeto.zip -d fa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar
+        working-directory: fa/android
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../Fluente.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fluente-APP
+          path: Fluente.apk
