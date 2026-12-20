@@ -1,0 +1,29 @@
+name: Compilar TCC Cheias
+on:
+  push:
+    paths:
+      - 'TCC_App_Projeto.zip'
+      - '.github/workflows/tcc.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair projeto
+        run: unzip -o -q TCC_App_Projeto.zip -d tc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar
+        working-directory: tc/android
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../TCC-Cheias.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TCC-APP
+          path: TCC-Cheias.apk
