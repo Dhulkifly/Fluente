@@ -5,6 +5,8 @@ on:
       - 'FluenteApp_Projeto.zip'
       - '.github/workflows/fluenteapp.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +29,10 @@ jobs:
         with:
           name: Fluente-APP
           path: Fluente.apk
+      - name: Publicar APK (link publico, sem login)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -j Fluente-APK.zip Fluente.apk
+          gh release view fluente --repo ${{ github.repository }} >/dev/null 2>&1 || gh release create fluente --repo ${{ github.repository }} --title "Fluente + WordRain (APK)" --notes "APK da app Fluente + WordRain."
+          gh release upload fluente Fluente.apk Fluente-APK.zip --clobber --repo ${{ github.repository }}
