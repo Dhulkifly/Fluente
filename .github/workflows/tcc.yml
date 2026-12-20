@@ -5,6 +5,8 @@ on:
       - 'TCC_App_Projeto.zip'
       - '.github/workflows/tcc.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +29,10 @@ jobs:
         with:
           name: TCC-APP
           path: TCC-Cheias.apk
+      - name: Publicar APK (link publico, sem login)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -j TCC-Cheias-APK.zip TCC-Cheias.apk
+          gh release view tcc --repo ${{ github.repository }} >/dev/null 2>&1 || gh release create tcc --repo ${{ github.repository }} --title "TCC Cheias (APK)" --notes "APK da app de estudo do TCC."
+          gh release upload tcc TCC-Cheias.apk TCC-Cheias-APK.zip --clobber --repo ${{ github.repository }}
